@@ -42,8 +42,7 @@ namespace GoldenLightning
     {
         if (completedRound || dumplingManager.isGameOver)
             {
-                //Debug.Log("CompletedRound: " + completedRound);
-                //Debug.Log("Is Game Over: " + dumplingManager.isGameOver);
+        
                 return;
             }
        
@@ -51,7 +50,6 @@ namespace GoldenLightning
         if (Input.GetKeyDown(KeyCode.Space))
             {
                 rb.linearVelocity = Vector2.zero;
-                //Debug.Log("Space");
                 checkTemp(current);
                 firstTry = false;
                 
@@ -78,7 +76,6 @@ namespace GoldenLightning
                     dumplingManager.addStar();
                 }
                 completedRound = true;
-                //Debug.Log(completedRound);
                 
             }
             else
@@ -92,10 +89,8 @@ namespace GoldenLightning
                 {
                     completedRound = true;
                 }
-                //Start();
             }
             
-            //Debug.Log("Checking Bar");
         }
 
         public void ResetTicker()

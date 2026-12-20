@@ -4,26 +4,18 @@ namespace GoldenLightning
 {
     public class DumplingManager : MonoBehaviour
 {
-    /*
-    [SerializeField] private Sprite stars3;
-    [SerializeField] private Sprite stars2;
-    [SerializeField] private Sprite stars1;
-
-    [SerializeField] private Sprite hearts3;
-    [SerializeField] private Sprite hearts2;
-    [SerializeField] private Sprite hearts1;
-*/
+    
+    [SerializeField] private GameObject audios;
     [SerializeField] private GameObject BoilerScene1;
     [SerializeField] private GameObject SteamScene;
-    //[SerializeField] private GameObject completed2;
-    [SerializeField] private GameObject BoilerScene2;
+    //[SerializeField] private GameObject EndScene;
+
     [SerializeField] private GameObject MinigamesManager;
     
      [SerializeField] private SpriteRenderer heartsDisplay;
-    [SerializeField] private SpriteRenderer starsDisplay;
 
     [SerializeField] private Sprite[] heartSprites = new Sprite[4];
-    [SerializeField] private Sprite[] starSprites = new Sprite[4];
+    //[SerializeField] private Sprite[] starSprites = new Sprite[4];
 
     public int stage;
     private int prevStage = -1;
@@ -39,16 +31,17 @@ namespace GoldenLightning
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        heartsDisplay = GetComponent<SpriteRenderer>();
         starCount = 0;
         heartCount = 3;
         isGameOver = false;
         //startTime = Time.time;
         stage = 0;
         heartsDisplay.sprite = heartSprites[heartCount];
-        starsDisplay.sprite = starSprites[starCount];
-        Debug.Log("Game Start");
-        EndScene.SetActive(true);
+        //starsDisplay.sprite = starSprites[starCount];
+        
+        
+        EndScene.SetActive(false);
     }
 
     // Update is called once per frame
@@ -62,30 +55,20 @@ namespace GoldenLightning
             {
                 prevStage = stage;
                 BoilerScene1.SetActive(stage == 0);
-                BoilerScene2.SetActive(stage == 2);
+                //BoilerScene2.SetActive(stage == 2);
                 SteamScene.SetActive(stage == 1); 
-                //EndScene.SetActive(false);
+                EndScene.SetActive(false);
             }
         
         if (stage == 0)
             {
-                //Debug.Log("BoilerScene1");
+                
                 
                 //BoilerScene1.GetComponentInChildren<TemperatureCheck>().Beginning();
                 if (BoilerScene1.GetComponentInChildren<TemperatureCheck>().completedRound)
                 {
                     stage++;
-                    Debug.Log(stage);
-                }
-                
-            }
-        else if (stage == 2)
-        
-            {
-                if (BoilerScene2.GetComponentInChildren<TemperatureCheck>().completedRound)
-                {
-                    stage++;
-                    Debug.Log(stage);
+                   
                 }
                 
             }
@@ -94,7 +77,7 @@ namespace GoldenLightning
                 if(SteamScene.GetComponentInChildren<SteamerManagerScript>().completedRound)
                 {
                     stage++;
-                    Debug.Log(stage);
+                   
                 }
             }
         else
@@ -117,10 +100,6 @@ namespace GoldenLightning
             {
                 heartsDisplay.sprite = heartSprites[heartCount];
             }
-            if (starsDisplay != null)
-            {
-                starsDisplay.sprite = starSprites[starCount];
-            }
         }
 
     public void loseHeart()
@@ -130,8 +109,9 @@ namespace GoldenLightning
                 return;
             }
             heartCount--;
+            audios.GetComponent<DumplingAudio>().PlayI();
             UpdateUI();
-            Debug.Log("HeartCount: " + heartCount);
+           
             if (heartCount <= 0)
             {
                 loser();
@@ -144,8 +124,9 @@ namespace GoldenLightning
                 return;
             }
             starCount++;
+            //audios.GetComponent<DumplingAudio>().PlayI();
             UpdateUI();
-            Debug.Log("Star Count: " + starCount);
+           
             if (starCount >= 3)
             {
                 winner();
@@ -154,30 +135,37 @@ namespace GoldenLightning
 
     public void winner()
         {
-            Debug.Log("Won Game");
+            audios.GetComponent<DumplingAudio>().StopMusic();
+           
             //isGameOver = true;
             stage = 3;
             showEnd();
-            MinigamesManager.GetComponentInChildren<MinigamesManager>().DeclareCurrentMinigameWon();
-            MinigamesManager.GetComponentInChildren<MinigamesManager>().EndCurrentMinigame(1.5f);
+            audios.GetComponent<DumplingAudio>().PlayW();
+            EndScene.GetComponentInChildren<ScreenDisplayer>().UIWinner();
+            Managers.MinigamesManager.DeclareCurrentMinigameWon();
+            Managers.MinigamesManager.EndCurrentMinigame(2f);
             
         }
     public void loser()
         {
-            Debug.Log("Game Over");
+            audios.GetComponent<DumplingAudio>().StopMusic();
+          
             //isGameOver = true;
             stage = 3;
             showEnd();
-            MinigamesManager.GetComponentInChildren<MinigamesManager>().DeclareCurrentMinigameLost();
-            MinigamesManager.GetComponentInChildren<MinigamesManager>().EndCurrentMinigame(1.5f);
+            audios.GetComponent<DumplingAudio>().PlayL();
+            EndScene.GetComponentInChildren<ScreenDisplayer>().UILoser();
+            Managers.MinigamesManager.DeclareCurrentMinigameLost();
+            Managers.MinigamesManager.EndCurrentMinigame(2f);
             
         }
     private void showEnd()
         {
-            Debug.Log("End");
+            audios.GetComponent<DumplingAudio>().StopMusic();
+          
             isGameOver = true;
             BoilerScene1.SetActive(false);
-            BoilerScene2.SetActive(false);
+            //BoilerScene2.SetActive(false);
             SteamScene.SetActive(false);
             EndScene.SetActive(true);
         }

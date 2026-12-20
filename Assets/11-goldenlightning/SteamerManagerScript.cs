@@ -10,12 +10,14 @@ namespace GoldenLightning
     // manage sounds and animation later on
     public class SteamerManagerScript : MonoBehaviour
 {
+    [SerializeField] private GameObject Audio;
     [SerializeField] private DumplingManager dumplingManager;
 
     [SerializeField] private SpriteRenderer dumplingDisplay;
     [SerializeField] private Sprite[] dumplingSprites = new Sprite[8];
 
     [SerializeField] private GameObject[] letters = new GameObject[3];
+    [SerializeField] private GameObject boils;
     //[SerializeField] private GameObject[] letterSets = new GameObject[7];
 
     //public int dumplingCount;
@@ -45,6 +47,10 @@ namespace GoldenLightning
             {
                 return;
             }
+        if (currentRound > 0)
+            {
+                boils.SetActive(false);
+            }
         int user = GetLetterInput();
         if (user != -1)
             {
@@ -68,6 +74,7 @@ namespace GoldenLightning
                 {
                     currentLetter = 0;
                     currentRound++;
+                    Audio.GetComponent<DumplingAudio>().PlayC();
                     dumplingDisplay.sprite = dumplingSprites[currentRound];
                     if (currentRound < 7)
                     {
@@ -79,6 +86,7 @@ namespace GoldenLightning
                     else
                     {
                         completedRound = true;
+                        dumplingManager.addStar();
                         if (perfect)
                         {
                             dumplingManager.addStar();
